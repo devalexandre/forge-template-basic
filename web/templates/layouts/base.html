@@ -1,0 +1,36 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{block "title" .}}Blog{{end}}</title>
+    <script src="/static/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/static/css/output.css?v=2">
+    <script src="/static/js/htmx.min.js"></script>
+    <meta name="csrf-token" content="{{.CSRFToken}}">
+    {{block "head" .}}{{end}}
+</head>
+<body class="h-full bg-gray-50 dark:bg-dracula-bg text-gray-900 dark:text-dracula-fg flex flex-col min-h-screen transition-colors duration-200" hx-boost="true">
+    <script>
+        document.body.addEventListener('htmx:configRequest', function(evt) {
+            var token = document.querySelector('meta[name="csrf-token"]');
+            if (token) {
+                evt.detail.headers['X-CSRF-Token'] = token.getAttribute('content');
+            }
+        });
+    </script>
+    {{template "nav" .}}
+
+    {{template "flash" .}}
+
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-1 w-full">
+        {{block "content" .}}{{end}}
+    </main>
+
+    <footer class="border-t border-gray-200 dark:border-dracula-current mt-auto py-8 text-center text-sm text-gray-500 dark:text-dracula-comment">
+        <p>&copy; {{currentYear}} Blog. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+{{end}}

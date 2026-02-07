@@ -1,0 +1,27 @@
+# Binary output
+tmp/
+*.exe
+
+# Environment
+.env
+
+# Tailwind output (regenerated on build)
+# web/static/css/output.css
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Docker
+pgdata/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

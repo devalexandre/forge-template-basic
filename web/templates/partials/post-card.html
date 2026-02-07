@@ -1,0 +1,29 @@
+{{define "post-card"}}
+<article class="bg-white dark:bg-dracula-bg rounded-lg shadow-sm border border-gray-200 dark:border-dracula-current p-6">
+    <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-dracula-comment mb-2">
+        <time datetime="{{if .PublishedAt}}{{.PublishedAt.Format "2006-01-02"}}{{end}}">
+            {{formatDate .PublishedAt}}
+        </time>
+        {{if .Author}}
+            <span>&middot;</span>
+            <span>{{.Author.Name}}</span>
+        {{end}}
+    </div>
+    <h2 class="text-xl font-semibold mb-2">
+        <a href="/posts/{{.Slug}}" class="hover:text-blue-600 dark:hover:text-dracula-purple transition-colors">{{.Title}}</a>
+    </h2>
+    {{if .Excerpt}}
+    <p class="text-gray-600 dark:text-dracula-comment mb-3">{{.Excerpt}}</p>
+    {{end}}
+    {{if .Tags}}
+    <div class="flex flex-wrap gap-2">
+        {{range .Tags}}
+            <a href="/archive?tag={{.Slug}}"
+               class="text-xs bg-blue-50 dark:bg-dracula-purple/20 text-blue-700 dark:text-dracula-purple px-2 py-0.5 rounded-full hover:bg-blue-100 dark:hover:bg-dracula-purple/30 transition-colors">
+                {{.Name}}
+            </a>
+        {{end}}
+    </div>
+    {{end}}
+</article>
+{{end}}

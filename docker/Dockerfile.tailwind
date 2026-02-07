@@ -1,0 +1,5 @@
+FROM node:20-alpine
+RUN npm install -g tailwindcss@3
+WORKDIR /app
+ENTRYPOINT ["tailwindcss"]
+CMD ["--config", "web/tailwind.config.js", "-i", "web/static/css/input.css", "-o", "web/static/css/output.css", "--watch", "--poll"]

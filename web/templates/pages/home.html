@@ -1,0 +1,10 @@
+{{define "title"}}Home - Blog{{end}}
+
+{{define "content"}}
+<section>
+    <h1 class="text-3xl font-bold mb-8">Latest Posts</h1>
+    <div id="post-feed" class="space-y-6">
+        {{template "post-list" .}}
+    </div>
+</section>
+{{end}}

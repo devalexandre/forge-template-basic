@@ -1,0 +1,38 @@
+{{define "title"}}Archive - Blog{{end}}
+
+{{define "content"}}
+<section>
+    <h1 class="text-3xl font-bold mb-6">Archive</h1>
+
+    {{if .Tags}}
+    <div class="flex flex-wrap gap-2 mb-8">
+        <a href="/archive"
+           class="text-sm px-3 py-1 rounded-full border {{if not .SelectedTag}}bg-blue-600 dark:bg-dracula-purple text-white border-blue-600 dark:border-dracula-purple{{else}}bg-white dark:bg-dracula-bg text-gray-700 dark:text-dracula-fg border-gray-300 dark:border-dracula-comment hover:bg-gray-50 dark:hover:bg-dracula-current{{end}} transition-colors">
+            All
+        </a>
+        {{range .Tags}}
+        <a href="/archive?tag={{.Slug}}"
+           class="text-sm px-3 py-1 rounded-full border {{if eq .Slug $.SelectedTag}}bg-blue-600 dark:bg-dracula-purple text-white border-blue-600 dark:border-dracula-purple{{else}}bg-white dark:bg-dracula-bg text-gray-700 dark:text-dracula-fg border-gray-300 dark:border-dracula-comment hover:bg-gray-50 dark:hover:bg-dracula-current{{end}} transition-colors">
+            {{.Name}}
+        </a>
+        {{end}}
+    </div>
+    {{end}}
+
+    {{if .Query}}
+    <p class="text-gray-600 dark:text-dracula-comment mb-6">Search results for "<strong>{{.Query}}</strong>" ({{.TotalPosts}} found)</p>
+    {{else}}
+    <p class="text-gray-600 dark:text-dracula-comment mb-6">{{.TotalPosts}} posts</p>
+    {{end}}
+
+    <div class="space-y-6">
+        {{if .Posts}}
+            {{range .Posts}}
+                {{template "post-card" .}}
+            {{end}}
+        {{else}}
+            <p class="text-gray-500 dark:text-dracula-comment text-center py-12">No posts found.</p>
+        {{end}}
+    </div>
+</section>
+{{end}}

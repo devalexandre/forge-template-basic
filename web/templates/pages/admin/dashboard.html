@@ -1,0 +1,96 @@
+{{define "title"}}Admin Dashboard - Blog{{end}}
+
+{{define "content"}}
+<div class="space-y-8">
+    <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold">Dashboard</h1>
+        <a href="/admin/posts/new"
+           class="bg-blue-600 dark:bg-dracula-purple text-white px-4 py-2 rounded-md hover:bg-blue-700 dark:hover:bg-dracula-pink transition-colors text-sm font-medium">
+            New Post
+        </a>
+    </div>
+
+    <!-- Posts Table -->
+    <section>
+        <h2 class="text-lg font-semibold mb-4">Posts ({{.TotalPosts}})</h2>
+        <div class="bg-white dark:bg-dracula-bg shadow-sm border border-gray-200 dark:border-dracula-current rounded-lg overflow-hidden">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 dark:bg-dracula-current border-b border-gray-200 dark:border-dracula-comment">
+                    <tr>
+                        <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-dracula-comment">Title</th>
+                        <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-dracula-comment">Status</th>
+                        <th class="text-left px-4 py-3 font-medium text-gray-700 dark:text-dracula-comment">Date</th>
+                        <th class="text-right px-4 py-3 font-medium text-gray-700 dark:text-dracula-comment">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 dark:divide-dracula-current">
+                    {{range .Posts}}
+                    <tr id="post-row-{{.ID}}">
+                        <td class="px-4 py-3">
+                            <a href="/admin/posts/{{.ID}}/edit" class="text-blue-600 dark:text-dracula-purple hover:text-blue-800 dark:hover:text-dracula-pink">{{.Title}}</a>
+                        </td>
+                        <td class="px-4 py-3">
+                            {{if eq .Status "published"}}
+                                <span class="bg-green-100 dark:bg-dracula-green/20 text-green-700 dark:text-dracula-green text-xs px-2 py-0.5 rounded-full">Published</span>
+                            {{else}}
+                                <span class="bg-yellow-100 dark:bg-dracula-yellow/20 text-yellow-700 dark:text-dracula-yellow text-xs px-2 py-0.5 rounded-full">Draft</span>
+                            {{end}}
+                        </td>
+                        <td class="px-4 py-3 text-gray-500 dark:text-dracula-comment">{{formatDate .PublishedAt}}</td>
+                        <td class="px-4 py-3 text-right">
+                            <a href="/posts/{{.Slug}}" class="text-gray-500 dark:text-dracula-comment hover:text-gray-700 dark:hover:text-dracula-fg mr-3" target="_blank">View</a>
+                            <button hx-delete="/admin/posts/{{.ID}}"
+                                    hx-target="#post-row-{{.ID}}"
+                                    hx-swap="outerHTML"
+                                    hx-confirm="Are you sure you want to delete this post?"
+                                    class="text-red-500 dark:text-dracula-red hover:text-red-700 dark:hover:text-dracula-red">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    {{else}}
+                    <tr>
+                        <td colspan="4" class="px-4 py-8 text-center text-gray-500 dark:text-dracula-comment">No posts yet.</td>
+                    </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Pending Comments -->
+    {{if .PendingComments}}
+    <section>
+        <h2 class="text-lg font-semibold mb-4">Pending Comments ({{len .PendingComments}})</h2>
+        <div class="space-y-3">
+            {{range .PendingComments}}
+            <div id="comment-{{.ID}}" class="bg-white dark:bg-dracula-bg shadow-sm border border-gray-200 dark:border-dracula-current rounded-lg p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-sm">
+                        <span class="font-medium">{{.AuthorName}}</span>
+                        <span class="text-gray-500 dark:text-dracula-comment">({{.Email}})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button hx-post="/admin/comments/{{.ID}}/approve"
+                                hx-target="#comment-{{.ID}}"
+                                hx-swap="outerHTML"
+                                class="text-green-600 dark:text-dracula-green hover:text-green-800 dark:hover:text-dracula-green text-sm">
+                            Approve
+                        </button>
+                        <button hx-delete="/admin/comments/{{.ID}}"
+                                hx-target="#comment-{{.ID}}"
+                                hx-swap="outerHTML"
+                                hx-confirm="Delete this comment?"
+                                class="text-red-500 dark:text-dracula-red hover:text-red-700 dark:hover:text-dracula-red text-sm">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+                <p class="text-gray-700 dark:text-dracula-fg text-sm">{{.Content}}</p>
+            </div>
+            {{end}}
+        </div>
+    </section>
+    {{end}}
+</div>
+{{end}}

@@ -1,0 +1,18 @@
+{{define "search-results"}}
+{{if .Posts}}
+<ul class="divide-y divide-gray-100 dark:divide-dracula-current">
+    {{range .Posts}}
+    <li>
+        <a href="/posts/{{.Slug}}" class="block px-4 py-3 hover:bg-gray-50 dark:hover:bg-dracula-current transition-colors">
+            <div class="font-medium text-sm text-gray-900 dark:text-dracula-fg">{{.Title}}</div>
+            {{if .Excerpt}}
+            <div class="text-xs text-gray-500 dark:text-dracula-comment mt-0.5">{{truncate .Excerpt 80}}</div>
+            {{end}}
+        </a>
+    </li>
+    {{end}}
+</ul>
+{{else if .Query}}
+<p class="px-4 py-3 text-sm text-gray-500 dark:text-dracula-comment">No results for "{{.Query}}"</p>
+{{end}}
+{{end}}

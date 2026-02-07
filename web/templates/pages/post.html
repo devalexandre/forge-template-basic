@@ -1,0 +1,39 @@
+{{define "title"}}{{.Post.Title}} - Blog{{end}}
+
+{{define "content"}}
+<article>
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold mb-3">{{.Post.Title}}</h1>
+        <div class="flex items-center gap-3 text-gray-500 dark:text-dracula-comment text-sm">
+            <time datetime="{{if .Post.PublishedAt}}{{.Post.PublishedAt.Format "2006-01-02"}}{{end}}">
+                {{formatDate .Post.PublishedAt}}
+            </time>
+            {{if .Post.Author}}
+                <span>&middot;</span>
+                <span>by {{.Post.Author.Name}}</span>
+            {{end}}
+        </div>
+        {{if .Post.Tags}}
+        <div class="flex flex-wrap gap-2 mt-3">
+            {{range .Post.Tags}}
+                <a href="/archive?tag={{.Slug}}"
+                   class="text-xs bg-blue-50 dark:bg-dracula-purple/20 text-blue-700 dark:text-dracula-purple px-2 py-0.5 rounded-full hover:bg-blue-100 dark:hover:bg-dracula-purple/30 transition-colors">
+                    {{.Name}}
+                </a>
+            {{end}}
+        </div>
+        {{end}}
+    </header>
+
+    <div class="prose max-w-none">
+        {{safeHTML .Post.Content}}
+    </div>
+</article>
+
+<section class="mt-12 border-t border-gray-200 dark:border-dracula-current pt-8">
+    <h2 class="text-xl font-semibold mb-6">Comments ({{len .Comments}})</h2>
+
+    {{template "comment-list" .}}
+    {{template "comment-form" .}}
+</section>
+{{end}}

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --prose-body: theme('colors.gray.800');
+    --prose-link: theme('colors.blue.600');
+    --prose-code-bg: theme('colors.gray.100');
+    --prose-code-text: theme('colors.gray.900');
+    --prose-pre-bg: theme('colors.gray.900');
+    --prose-pre-text: theme('colors.gray.100');
+    --prose-blockquote-border: theme('colors.gray.300');
+    --prose-hr: theme('colors.gray.200');
+  }
+
+  .dark {
+    --prose-body: #f8f8f2;
+    --prose-link: #bd93f9;
+    --prose-code-bg: #44475a;
+    --prose-code-text: #f8f8f2;
+    --prose-pre-bg: #1e1f29;
+    --prose-pre-text: #f8f8f2;
+    --prose-blockquote-border: #6272a4;
+    --prose-hr: #44475a;
+  }
+}
+
+@layer components {
+  .prose {
+    @apply leading-relaxed;
+    color: var(--prose-body);
+  }
+  .prose h2 {
+    @apply text-2xl font-bold mt-8 mb-4;
+  }
+  .prose h3 {
+    @apply text-xl font-semibold mt-6 mb-3;
+  }
+  .prose p {
+    @apply mb-4;
+  }
+  .prose ul {
+    @apply list-disc pl-6 mb-4;
+  }
+  .prose ol {
+    @apply list-decimal pl-6 mb-4;
+  }
+  .prose a {
+    @apply underline;
+    color: var(--prose-link);
+  }
+  .prose blockquote {
+    @apply border-l-4 pl-4 italic my-4;
+    border-color: var(--prose-blockquote-border);
+  }
+  .prose code {
+    @apply px-1.5 py-0.5 rounded text-sm;
+    background-color: var(--prose-code-bg);
+    color: var(--prose-code-text);
+  }
+  .prose pre {
+    @apply p-4 rounded-lg overflow-x-auto mb-4;
+    background-color: var(--prose-pre-bg);
+    color: var(--prose-pre-text);
+  }
+  .prose pre code {
+    @apply bg-transparent p-0;
+    color: inherit;
+  }
+  .prose img {
+    @apply rounded-lg my-4;
+  }
+  .prose hr {
+    @apply my-8;
+    border-color: var(--prose-hr);
+  }
+}

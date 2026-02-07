@@ -1,0 +1,56 @@
+{{define "title"}}Posts - Admin{{end}}
+
+{{define "content"}}
+<div>
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">All Posts</h1>
+        <a href="/admin/posts/new"
+           class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors text-sm font-medium">
+            New Post
+        </a>
+    </div>
+
+    <div class="bg-white shadow-sm border border-gray-200 rounded-lg overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                    <th class="text-left px-4 py-3 font-medium text-gray-700">Title</th>
+                    <th class="text-left px-4 py-3 font-medium text-gray-700">Status</th>
+                    <th class="text-left px-4 py-3 font-medium text-gray-700">Date</th>
+                    <th class="text-right px-4 py-3 font-medium text-gray-700">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {{range .Posts}}
+                <tr id="post-row-{{.ID}}">
+                    <td class="px-4 py-3">
+                        <a href="/admin/posts/{{.ID}}/edit" class="text-blue-600 hover:text-blue-800">{{.Title}}</a>
+                    </td>
+                    <td class="px-4 py-3">
+                        {{if eq .Status "published"}}
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">Published</span>
+                        {{else}}
+                            <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded-full">Draft</span>
+                        {{end}}
+                    </td>
+                    <td class="px-4 py-3 text-gray-500">{{formatDate .PublishedAt}}</td>
+                    <td class="px-4 py-3 text-right">
+                        <button hx-delete="/admin/posts/{{.ID}}"
+                                hx-target="#post-row-{{.ID}}"
+                                hx-swap="outerHTML"
+                                hx-confirm="Are you sure?"
+                                class="text-red-500 hover:text-red-700">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="4" class="px-4 py-8 text-center text-gray-500">No posts yet.</td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{end}}

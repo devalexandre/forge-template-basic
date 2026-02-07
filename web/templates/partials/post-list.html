@@ -1,0 +1,14 @@
+{{define "post-list"}}
+{{range .Posts}}
+    {{template "post-card" .}}
+{{end}}
+
+{{if .HasMore}}
+<div hx-get="/partials/posts?page={{add .Page 1}}"
+     hx-trigger="revealed"
+     hx-swap="outerHTML"
+     class="text-center py-8">
+    <span class="text-gray-500 dark:text-dracula-comment text-sm">Loading more posts...</span>
+</div>
+{{end}}
+{{end}}

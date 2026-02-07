@@ -1,0 +1,46 @@
+{{define "nav"}}
+<nav class="bg-white dark:bg-dracula-current shadow-sm border-b border-gray-200 dark:border-dracula-comment">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-gray-900 dark:text-dracula-fg">Blog</a>
+        <div class="flex items-center gap-6">
+            <a href="/" class="text-gray-600 dark:text-dracula-fg hover:text-gray-900 dark:hover:text-dracula-purple text-sm">Home</a>
+            <a href="/archive" class="text-gray-600 dark:text-dracula-fg hover:text-gray-900 dark:hover:text-dracula-purple text-sm">Archive</a>
+
+            <div class="relative" x-data="{ open: false }">
+                <input type="search" name="q" placeholder="Search..."
+                    class="border border-gray-300 dark:border-dracula-comment dark:bg-dracula-bg dark:text-dracula-fg rounded-md px-3 py-1.5 text-sm w-48 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-dracula-purple focus:border-transparent dark:placeholder-dracula-comment"
+                    hx-get="/partials/search-results"
+                    hx-trigger="input changed delay:300ms, search"
+                    hx-target="#search-results"
+                    autocomplete="off">
+                <div id="search-results"
+                     class="absolute right-0 top-full mt-1 w-80 bg-white dark:bg-dracula-bg shadow-lg rounded-md z-50 overflow-hidden">
+                </div>
+            </div>
+
+            <button id="theme-toggle"
+                    class="text-gray-700 dark:text-dracula-fg hover:text-gray-900 dark:hover:text-dracula-yellow hover:bg-gray-100 dark:hover:bg-dracula-bg p-1.5 rounded-md transition-colors"
+                    aria-label="Toggle dark mode"
+                    title="Toggle theme">
+                <svg id="theme-sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+                <svg id="theme-moon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+            </button>
+
+            {{if .User}}
+                <a href="/admin" class="text-blue-600 dark:text-dracula-purple hover:text-blue-800 dark:hover:text-dracula-pink text-sm font-medium">Admin</a>
+                <form method="POST" action="/logout" class="inline">
+                    {{.CSRFField}}
+                    <button type="submit" class="text-gray-600 dark:text-dracula-fg hover:text-gray-900 dark:hover:text-dracula-red text-sm">Logout</button>
+                </form>
+            {{else}}
+                <a href="/login" class="text-gray-600 dark:text-dracula-fg hover:text-gray-900 dark:hover:text-dracula-purple text-sm">Login</a>
+            {{end}}
+        </div>
+    </div>
+</nav>
+{{end}}

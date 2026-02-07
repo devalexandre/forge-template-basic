@@ -1,0 +1,18 @@
+{{define "comment-list"}}
+<div id="comment-list" class="space-y-4">
+    {{range .Comments}}
+    {{template "comment-item" .}}
+    {{end}}
+</div>
+{{end}}
+
+{{define "comment-item"}}
+<div class="bg-gray-50 dark:bg-dracula-current rounded-md p-4 border border-gray-200 dark:border-dracula-comment">
+    <div class="flex items-center gap-2 mb-2">
+        <span class="font-medium text-sm">{{.AuthorName}}</span>
+        <span class="text-gray-400 dark:text-dracula-comment text-xs">&middot;</span>
+        <time class="text-gray-500 dark:text-dracula-comment text-xs">{{formatDateTime .CreatedAt}}</time>
+    </div>
+    <p class="text-gray-700 dark:text-dracula-fg text-sm">{{.Content}}</p>
+</div>
+{{end}}
